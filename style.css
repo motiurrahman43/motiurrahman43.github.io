@@ -590,3 +590,13 @@ img, video, iframe {
 .hero-profile-wrap .portrait-stage .orbit-two:after{
   top:-4px!important;
 }
+
+
+/* Expanded training cards with clear descriptions and topic tags */
+.training-card{min-height:0!important;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.training-card .training-provider{font-size:13px;line-height:1.55;color:var(--cyan,#55d7ff);font-weight:600;margin:0 0 12px}
+.training-card .training-description{font-size:13px;line-height:1.75;color:var(--muted,#a9bfd5);margin:0 0 16px}
+.training-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.training-topics b{width:100%;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text,#eef5ff);margin-bottom:2px}
+.training-topics span{font-size:10px;line-height:1.4;padding:5px 8px;border:1px solid var(--line,#204363);border-radius:20px;color:var(--muted,#a9bfd5);background:rgba(255,255,255,.025)}
+@media(max-width:520px){.training-card{padding:19px}.training-card .training-description{font-size:13px}}
