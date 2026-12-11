@@ -567,3 +567,26 @@ img, video, iframe {
 @media(max-width:600px){
   .hero-profile-wrap{width:178px!important;margin:0 auto!important}
 }
+
+
+/* FINAL ORBIT SCALE FIX: both rotating paths stay tight around the portrait */
+.hero-profile-wrap .portrait-stage .orbit-one{
+  inset:8%!important;
+  width:84%!important;
+  height:84%!important;
+  animation-duration:24s!important;
+}
+.hero-profile-wrap .portrait-stage .orbit-two{
+  inset:4%!important;
+  width:92%!important;
+  height:92%!important;
+  animation-duration:32s!important;
+}
+.hero-profile-wrap .portrait-stage .orbit:after{
+  top:-4px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+}
+.hero-profile-wrap .portrait-stage .orbit-two:after{
+  top:-4px!important;
+}
