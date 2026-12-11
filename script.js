@@ -116,3 +116,27 @@ document.addEventListener("keydown",event=>{
      button.firstChild.textContent=expanded?'Explore capabilities ':'Hide capabilities ';
    });
  });
+
+
+// Count-up animation for the hero experience statistic
+const experienceCounter = document.querySelector('.count-up');
+if (experienceCounter) {
+  const target = Number(experienceCounter.dataset.count || 7);
+  let hasCounted = false;
+  const countObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && !hasCounted) {
+      hasCounted = true;
+      const duration = 1400;
+      const start = performance.now();
+      const animateCount = now => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        experienceCounter.textContent = String(Math.round(target * eased));
+        if (progress < 1) requestAnimationFrame(animateCount);
+      };
+      requestAnimationFrame(animateCount);
+      countObserver.disconnect();
+    }
+  }, { threshold: 0.35 });
+  countObserver.observe(experienceCounter);
+}
