@@ -1,3 +1,6 @@
+// Count-up animation for the hero experience statistic
+(function(){const counter=document.querySelector('.count-up');if(!counter)return;const target=Number(counter.dataset.count||7),duration=1500,start=performance.now();function tick(now){const p=Math.min((now-start)/duration,1),e=1-Math.pow(1-p,3);counter.textContent=String(Math.round(target*e));if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);})();
+
 const nav=document.getElementById('mainNav'),toggle=document.getElementById('menuToggle');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
 document.querySelectorAll('.nav-link,.nav-cv').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
@@ -118,25 +121,3 @@ document.addEventListener("keydown",event=>{
  });
 
 
-// Count-up animation for the hero experience statistic
-const experienceCounter = document.querySelector('.count-up');
-if (experienceCounter) {
-  const target = Number(experienceCounter.dataset.count || 7);
-  let hasCounted = false;
-  const countObserver = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting) && !hasCounted) {
-      hasCounted = true;
-      const duration = 1400;
-      const start = performance.now();
-      const animateCount = now => {
-        const progress = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        experienceCounter.textContent = String(Math.round(target * eased));
-        if (progress < 1) requestAnimationFrame(animateCount);
-      };
-      requestAnimationFrame(animateCount);
-      countObserver.disconnect();
-    }
-  }, { threshold: 0.35 });
-  countObserver.observe(experienceCounter);
-}
