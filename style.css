@@ -453,3 +453,10 @@ img, video, iframe {
 .counter-label{font-size:9px;line-height:1.5;letter-spacing:1.35px;font-weight:700;color:#d7eafa;white-space:nowrap;}
 @media(max-width:900px){.hero-profile-wrap{margin-bottom:82px;}}
 @media(max-width:600px){.hero-profile-wrap{margin-bottom:76px!important;}.experience-counter{top:calc(100% + 14px);padding:9px 16px;}.experience-counter strong{font-size:27px;}.counter-label{font-size:8px;letter-spacing:1.1px;}}
+
+/* FINAL FIX: separate expert tag and counter */
+.hero-profile-wrap{margin-bottom:108px!important;}
+.profile-tag{bottom:auto!important;top:-5%!important;right:-9%!important;z-index:4!important;}
+.experience-counter{top:calc(100% + 18px)!important;z-index:3!important;}
+@media(max-width:900px){.hero-profile-wrap{margin-bottom:104px!important;}}
+@media(max-width:600px){.hero-profile-wrap{margin-bottom:94px!important;}.profile-tag{top:auto!important;bottom:3%!important;right:-5%!important;transform:translateY(-100%)!important;}.experience-counter{top:calc(100% + 14px)!important;}}
