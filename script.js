@@ -1,5 +1,5 @@
-// Count-up animation for the hero experience statistic
-(function(){const counter=document.querySelector('.count-up');if(!counter)return;const target=Number(counter.dataset.count||7),duration=1500,start=performance.now();function tick(now){const p=Math.min((now-start)/duration,1),e=1-Math.pow(1-p,3);counter.textContent=String(Math.round(target*e));if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);})();
+// Reliable hero experience count-up. The HTML keeps 7+ visible if scripts are delayed.
+(function(){const el=document.querySelector('.count-up');if(!el)return;const target=Number(el.dataset.count||7);el.textContent='0';const start=performance.now(),duration=1400;function step(now){const p=Math.min((now-start)/duration,1);el.textContent=String(Math.round(target*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);})();
 
 const nav=document.getElementById('mainNav'),toggle=document.getElementById('menuToggle');
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
