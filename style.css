@@ -486,3 +486,84 @@ img, video, iframe {
 .hero-profile-wrap>.experience-counter{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;align-self:center!important;transform:none!important;margin:14px 0 0!important;z-index:4!important}
 @media(max-width:900px){.hero-profile-wrap{width:210px!important;margin:0 auto!important}}
 @media(max-width:600px){.hero-profile-wrap{width:clamp(150px,42vw,178px)!important;margin:0 auto!important}.hero-profile-wrap>.profile-tag{font-size:9px!important;padding:7px 11px!important;margin-top:12px!important}.hero-profile-wrap>.experience-counter{margin-top:12px!important;padding:9px 14px!important}}
+
+
+/* FINAL CLEAN ORBIT OVERRIDE: keep portrait clear and move both dots outside its edge */
+.hero-profile-wrap{
+  width:min(340px,27vw)!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-self:center!important;
+  border-radius:0!important;
+  overflow:visible!important;
+}
+.hero-profile-wrap .portrait-stage{
+  position:relative!important;
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  flex:none!important;
+  overflow:visible!important;
+}
+.hero-profile-wrap .portrait-stage .hero-profile{
+  position:absolute!important;
+  width:78%!important;
+  height:78%!important;
+  top:50%!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;
+  object-fit:cover!important;
+  z-index:3!important;
+}
+.hero-profile-wrap .portrait-stage .orbit{
+  position:absolute!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  opacity:1!important;
+  animation-name:rotate!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+}
+.hero-profile-wrap .portrait-stage .orbit-one{
+  inset:3%!important;
+  width:94%!important;
+  height:94%!important;
+  border:1px solid rgba(64,202,255,.65)!important;
+  animation-duration:26s!important;
+}
+.hero-profile-wrap .portrait-stage .orbit-two{
+  inset:-8%!important;
+  width:116%!important;
+  height:116%!important;
+  border:1px dashed rgba(64,202,255,.38)!important;
+  animation-duration:38s!important;
+  animation-direction:reverse!important;
+}
+.hero-profile-wrap .portrait-stage .orbit:after{
+  content:""!important;
+  position:absolute!important;
+  top:-5px!important;
+  left:50%!important;
+  width:9px!important;
+  height:9px!important;
+  border-radius:50%!important;
+  transform:translateX(-50%)!important;
+  background:#38d5ff!important;
+  box-shadow:0 0 12px 3px rgba(56,213,255,.48)!important;
+}
+.hero-profile-wrap .portrait-stage .orbit-two:after{
+  width:7px!important;
+  height:7px!important;
+  top:-4px!important;
+  background:#a0edff!important;
+}
+@media(max-width:900px){
+  .hero-profile-wrap{width:210px!important;margin:0 auto!important}
+}
+@media(max-width:600px){
+  .hero-profile-wrap{width:178px!important;margin:0 auto!important}
+}
