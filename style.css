@@ -1017,3 +1017,30 @@ body .photo-lightbox .lightbox-next:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .floating-back-top,.experience-details summary span,.skill-toggle span{transition:none!important}
 }
+
+
+/* Accessibility refinements for keyboard users and reduced-motion preferences */
+.skill-toggle:focus-visible,
+.experience-details summary:focus-visible,
+.back-top:focus-visible,
+.nav-link:focus-visible,
+.btn:focus-visible,
+.contact-links a:focus-visible {
+  outline: 2px solid #8be7ff !important;
+  outline-offset: 4px !important;
+}
+.skill-card .skill-detail[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-stage .orbit,
+  .hero-profile-wrap .portrait-stage .orbit,
+  .pulse,
+  .scroll-cue span {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
