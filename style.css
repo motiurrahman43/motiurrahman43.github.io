@@ -842,3 +842,30 @@ body .photo-lightbox .lightbox-next:focus-visible{
   .brand-name { font-size: 12px; }
   .brand-name span { font-size: 7px; letter-spacing: 1.35px; }
 }
+
+/* Monogram fix: keep M and R on one line, clear of the frame */
+.site-header .brand-mark,
+.footer .brand-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+  letter-spacing: -1.5px !important;
+  line-height: 1 !important;
+  padding: 0 1px 1px 0;
+}
+.site-header .brand-mark > span,
+.footer .brand-mark > span {
+  display: inline !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  letter-spacing: inherit !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .site-header .brand-mark { font-size: 17px !important; }
+}
