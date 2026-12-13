@@ -96,7 +96,9 @@ document.querySelectorAll(".project-slider").forEach(slider=>{
   slider.addEventListener("mouseleave",()=>paused=false);
   slider.addEventListener("focusin",()=>paused=true);
   slider.addEventListener("focusout",()=>paused=false);
-  timer = window.setInterval(advance,5000);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = window.setInterval(advance,5000);
+  }
   photos.forEach(src=>{const preload=new Image();preload.src=src;});
   updateCounter();
 });
@@ -114,12 +116,14 @@ document.addEventListener("keydown",event=>{
    button.addEventListener('click',()=>{
      const card=button.closest('.skill-card');
      const detail=card.querySelector('.skill-detail');
+     if(!detail.id) detail.id='skill-detail-'+(Array.from(document.querySelectorAll('.skill-card')).indexOf(card)+1);
+     button.setAttribute('aria-controls',detail.id);
      const expanded=button.getAttribute('aria-expanded')==='true';
      button.setAttribute('aria-expanded',String(!expanded));
      detail.hidden=expanded;
      card.classList.toggle('expanded',!expanded);
      button.querySelector('span').textContent=expanded?'＋':'−';
-     button.firstChild.textContent=expanded?'Explore capabilities ':'Hide capabilities ';
+     button.firstChild.textContent=expanded?'View technical expertise ':'Hide technical expertise ';
    });
  });
 
