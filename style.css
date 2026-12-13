@@ -869,3 +869,31 @@ body .photo-lightbox .lightbox-next:focus-visible{
 @media (max-width: 600px) {
   .site-header .brand-mark { font-size: 17px !important; }
 }
+
+/* Final monogram refinement: M and R are distinct, centered, and fully inside the frame */
+.site-header .brand-mark,
+.footer .brand-mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.site-header .brand-mark > span,
+.footer .brand-mark > span {
+  display: inline-block !important;
+  position: static !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .site-header .brand-mark { font-size: 16px !important; }
+}
