@@ -7,7 +7,10 @@ document.querySelectorAll('.nav-link,.nav-cv').forEach(a=>a.addEventListener('cl
 const sections=[...document.querySelectorAll('main section[id]')],links=[...document.querySelectorAll('.nav-link')];
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
 sections.forEach(section=>observer.observe(section));
-window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('scrollProgress').style.width=(max>0?scrollY/max*100:0)+'%';});
+const backTop=document.querySelector('.floating-back-top');
+function updateScrollUI(){const max=document.documentElement.scrollHeight-innerHeight;document.getElementById('scrollProgress').style.width=(max>0?scrollY/max*100:0)+'%';if(backTop)backTop.classList.toggle('is-visible',window.scrollY>420);}
+window.addEventListener('scroll',updateScrollUI,{passive:true});
+updateScrollUI();
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.project-card').forEach(card=>{card.hidden=btn.dataset.filter!=='all'&&card.dataset.category!==btn.dataset.filter;});}));
 const modal=document.getElementById('projectModal'),modalData={
