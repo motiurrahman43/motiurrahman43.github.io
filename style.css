@@ -897,3 +897,34 @@ body .photo-lightbox .lightbox-next:focus-visible{
 @media (max-width: 600px) {
   .site-header .brand-mark { font-size: 16px !important; }
 }
+
+/* Highlight the primary CV action in the navigation */
+.site-header .nav-cv {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 10px 20px !important;
+  border: 1px solid #39caff !important;
+  border-radius: 30px !important;
+  background: linear-gradient(110deg, #10a9ef, #2467e8) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: .25px !important;
+  box-shadow: 0 5px 20px #087fe944, inset 0 1px 0 #ffffff30 !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+.site-header .nav-cv:hover,
+.site-header .nav-cv:focus-visible {
+  color: #ffffff !important;
+  border-color: #8be7ff !important;
+  filter: brightness(1.12) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 26px #087fe977 !important;
+  outline: 2px solid #8be7ff66;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .site-header .nav-cv { align-self: flex-start !important; padding: 11px 20px !important; }
+}
